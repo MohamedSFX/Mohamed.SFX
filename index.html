@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elevate Your Project with Enchanting Sounds | Mohamed.SFX</title>
+  <style>
+    :root {
+      --bg-color: #0b0f19;
+      --surface-color: #131a2a;
+      --surface-border: #232d42;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
+      --accent-blue-glow: rgba(37, 99, 235, 0.35);
+      --badge-bg: rgba(37, 99, 235, 0.14);
+      --input-bg: #1a2234;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg-color: #f8fafc;
+      --surface-color: #ffffff;
+      --surface-border: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
+      --accent-blue-glow: rgba(37, 99, 235, 0.25);
+      --badge-bg: rgba(37, 99, 235, 0.1);
+      --input-bg: #f1f5f9;
+      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.7;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar & Theme Selector */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      background-color: var(--surface-color);
+      border: 1px solid var(--surface-border);
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .brand-mark {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--text-primary);
+    }
+
+    .theme-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .theme-status-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .theme-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 34px 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 15px;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px var(--accent-blue-glow);
+    }
+
+    .theme-select:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .theme-select option {
+      background-color: #131a2a;
+      color: #ffffff;
+    }
+
+    /* Hero Section */
+    .hero-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--surface-border);
+      border-radius: 18px;
+      padding: 40px 28px;
+      text-align: center;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      max-width: 650px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+
+    .cta-prompt {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.02rem;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px var(--accent-blue-glow);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-blue-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--accent-blue-glow);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Content Sections */
+    .section-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .license-text {
+      color: var(--text-secondary);
+      font-size: 0.97rem;
+      line-height: 1.75;
+    }
+
+    /* Contact Section */
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .contact-question {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .contact-action {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    .email-link {
+      display: inline-block;
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 9px 18px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 4px 14px var(--accent-blue-glow);
+    }
+
+    .email-link:hover {
+      background-color: var(--accent-blue-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Footer Quote & Signature */
+    .footer-section {
+      text-align: center;
+      margin-top: 36px;
+      padding: 28px 20px 10px;
+      border-top: 1px solid var(--surface-border);
+    }
+
+    .quote-text {
+      font-size: 1.08rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      max-width: 660px;
+      margin: 0 auto 18px;
+      line-height: 1.75;
+    }
+
+    .brand-signature {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 600px) {
+      .hero-card {
+        padding: 30px 20px;
+      }
+      .hero-subtitle {
+        font-size: 1.1rem;
+      }
+      .section-card {
+        padding: 22px 18px;
+      }
+      .top-bar {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top Navigation & Theme Switcher -->
+    <header class="top-bar">
+      <div class="brand-mark">Mohamed.SFX</div>
+      <div class="theme-control">
+        <span class="theme-status-label" id="themeStatusText">Default Mode: Dark Mode</span>
+        <select id="themeSelector" class="theme-select" aria-label="Change Theme">
+          <option value="dark" selected>Dark Mode (Selected)</option>
+          <option value="light">Light Mode</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+      <section class="hero-card">
+        <p class="hero-subtitle">
+          Clean, professional, and ready-to-use audio assets crafted to elevate your projects instantly. Find the exact sound you need, zero clutter.
+        </p>
+        <p class="cta-prompt">Click the Sound Effects Preview button to listen</p>
+        <a href="sounds.html" class="btn-primary">Preview Sound Effects</a>
+      </section>
+
+      <!-- How to Preview Section -->
+      <section class="section-card">
+        <h2 class="section-title">How to Preview Sound Effects</h2>
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-number">1</span>
+            <span>Click the "Preview Sound Effects" button located above.</span>
+          </li>
+          <li class="step-item">
+            <span class="step-number">2</span>
+            <span>You will be directed to a page featuring various categories of sound effects.</span>
+          </li>
+          <li class="step-item">
+            <span class="step-number">3</span>
+            <span>Select the category where the sound you are looking for is expected to be found.</span>
+          </li>
+          <li class="step-item">
+            <span class="step-number">4</span>
+            <span>Choose the sound effect you need and press the play button to preview it.</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Copyright & Licensing Section -->
+      <section class="section-card">
+        <h2 class="section-title">Sound Effects Licensing &amp; Copyright</h2>
+        <p class="license-text">
+          Upon purchasing any of our sound effects, you are granted a non-exclusive license to use them in your personal projects, commercial productions, and content across social media platforms (including YouTube, TikTok, Instagram, and podcasts). However, reselling, redistributing, sub-licensing, or uploading the standalone audio files to any marketplace or social media platform is strictly prohibited.
+        </p>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="section-card">
+        <div class="contact-row">
+          <div class="contact-question">Need assistance or want to get in touch?</div>
+          <div class="contact-action">
+            <span>Contact us via:</span>
+            <a href="mailto:mohamed.sfx@atomicmail.io" class="email-link">mohamed.sfx@atomicmail.io</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Quote & Signature -->
+    <footer class="footer-section">
+      <p class="quote-text">
+        "The eye sees what happens, while sound immerses the mind and heart, bringing imagination to life."
+      </p>
+      <div class="brand-signature">Mohamed.SFX</div>
+    </footer>
+
+  </div>
+
+  <script>
+    const themeSelector = document.getElementById("themeSelector");
+    const themeStatusText = document.getElementById("themeStatusText");
+    const htmlElement = document.documentElement;
+
+    function updateThemeUI(selectedTheme) {
+      htmlElement.setAttribute("data-theme", selectedTheme);
+
+      const darkOption = themeSelector.querySelector('option[value="dark"]');
+      const lightOption = themeSelector.querySelector('option[value="light"]');
+
+      if (selectedTheme === "dark") {
+        themeStatusText.textContent = "Default Mode: Dark Mode";
+        darkOption.textContent = "Dark Mode (Selected)";
+        lightOption.textContent = "Light Mode";
+      } else {
+        themeStatusText.textContent = "Default Mode: Light Mode";
+        lightOption.textContent = "Light Mode (Selected)";
+        darkOption.textContent = "Dark Mode";
+      }
+    }
+
+    themeSelector.addEventListener("change", function () {
+      updateThemeUI(this.value);
+    });
+  </script>
+</body>
+</html>
